@@ -58,8 +58,9 @@ const personalYear = (birth, year) => reduceDigits(reduceDigits(birth.m) + reduc
 export default defineSystem({
   id: 'numerology',
   name: 'Numerology',
+  short: 'Numerology',
   nativeName: 'Pythagorean',
-  glyph: '🔢',
+  glyph: '∞',
   blurb: 'Life Path and Personal Year numbers from your birth date (and name).',
   yearBasis: 'Calendar year (Personal Year number)',
   method: [

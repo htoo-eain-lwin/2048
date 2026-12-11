@@ -17,8 +17,8 @@ const BODIES = [
   { id: 'sun', name: 'Sun', glyph: '☉' },
   { id: 'moon', name: 'Moon', glyph: '☽' },
   { id: 'mercury', name: 'Mercury', glyph: '☿' },
-  { id: 'venus', name: 'Venus', glyph: '♀' },
-  { id: 'mars', name: 'Mars', glyph: '♂' },
+  { id: 'venus', name: 'Venus', glyph: '♀\uFE0E' },
+  { id: 'mars', name: 'Mars', glyph: '♂\uFE0E' },
   { id: 'jupiter', name: 'Jupiter', glyph: '♃' },
   { id: 'saturn', name: 'Saturn', glyph: '♄' },
 ];
@@ -59,8 +59,9 @@ const range = (seg) => (seg.from === seg.to ? seg.from : `${seg.from}–${seg.to
 export default defineSystem({
   id: 'western',
   name: 'Western Astrology',
+  short: 'Western',
   nativeName: 'Tropical zodiac',
-  glyph: '✨',
+  glyph: '♈\uFE0E',
   blurb: 'Sun, Moon, Rising and planets from real astronomical positions.',
   yearBasis: 'Calendar year (Jupiter & Saturn transits)',
   method: [
@@ -93,7 +94,7 @@ export default defineSystem({
     return {
       lon, asc, sun, moon,
       signs: Object.fromEntries(Object.entries(lon).map(([k, v]) => [k, signIndex(v)])),
-      headline: `${sun.name} ${sun.glyph}`,
+      headline: sun.name,
       subtitle: `Moon in ${moon.name}${moonUncertain ? '?' : ''}${asc !== null ? ` · ${SIGNS[signIndex(asc)].name} rising` : ''}`,
       glyph: sun.glyph,
       summary: `Sun in ${sun.name}: ${sun.keywords}. Moon in ${moon.name} colours your emotions: ${moon.keywords}.`,

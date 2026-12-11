@@ -18,14 +18,14 @@ const RAHU_FROM_HOUR = 12;
 
 // Weekday signs in Myanmar Graha-period order (Sun → … → Venus).
 const DAYS = [
-  { id: 'sun', day: 'Sunday', dayMy: 'တနင်္ဂနွေ', planet: 'Sun', planetMy: 'နေ', animal: 'Garuda', animalMy: 'ဂဠုန်', glyph: '🦅', direction: 'Northeast', number: 1, weekdayNo: 1, years: 6, gentle: false, letters: 'အ ဣ ဥ ဧ (vowels)', folk: 'thrifty and self-reliant', tags: ['prosperity', 'drive', 'leader'] },
-  { id: 'moon', day: 'Monday', dayMy: 'တနင်္လာ', planet: 'Moon', planetMy: 'လ', animal: 'Tiger', animalMy: 'ကျား', glyph: '🐅', direction: 'East', number: 2, weekdayNo: 2, years: 15, gentle: true, letters: 'က ခ ဂ ဃ င', folk: 'sensitive, can be possessive', tags: ['heart', 'intuition', 'passion'] },
-  { id: 'mars', day: 'Tuesday', dayMy: 'အင်္ဂါ', planet: 'Mars', planetMy: 'အင်္ဂါ', animal: 'Lion', animalMy: 'ခြင်္သေ့', glyph: '🦁', direction: 'Southeast', number: 3, weekdayNo: 3, years: 8, gentle: false, letters: 'စ ဆ ဇ ဈ ည', folk: 'honest and straightforward', tags: ['loyal', 'leader', 'resilient'] },
-  { id: 'mercury', day: 'Wednesday', dayMy: 'ဗုဒ္ဓဟူး', planet: 'Mercury', planetMy: 'ဗုဒ္ဓဟူး', animal: 'Tusked elephant', animalMy: 'ဆင်', glyph: '🐘', direction: 'South', number: 4, weekdayNo: 4, years: 17, gentle: true, letters: 'လ ဝ', folk: 'quick-tempered but quick to forgive', tags: ['voice', 'mind', 'change'] },
-  { id: 'saturn', day: 'Saturday', dayMy: 'စနေ', planet: 'Saturn', planetMy: 'စနေ', animal: 'Naga', animalMy: 'နဂါး', glyph: '🐉', direction: 'Southwest', number: 7, weekdayNo: 0, years: 10, gentle: false, letters: 'တ ထ ဒ ဓ န', folk: 'determined, fiery temper', tags: ['discipline', 'resilient', 'drive'] },
-  { id: 'jupiter', day: 'Thursday', dayMy: 'ကြာသပတေး', planet: 'Jupiter', planetMy: 'ကြာသပတေး', animal: 'Rat', animalMy: 'ကြွက်', glyph: '🐀', direction: 'West', number: 5, weekdayNo: 5, years: 19, gentle: true, letters: 'ပ ဖ ဗ ဘ မ', folk: 'gentle and calm', tags: ['harmony', 'spirit', 'mind'] },
-  { id: 'rahu', day: 'Wednesday evening (Rahu)', dayMy: 'ရာဟု', planet: 'Rahu', planetMy: 'ရာဟု', animal: 'Tuskless elephant', animalMy: 'ဟိုင်း', glyph: '🐘', direction: 'Northwest', number: 8, weekdayNo: 4, years: 12, gentle: false, letters: 'ယ ရ', folk: 'strong-willed and independent', tags: ['freedom', 'intuition', 'change'] },
-  { id: 'venus', day: 'Friday', dayMy: 'သောကြာ', planet: 'Venus', planetMy: 'သောကြာ', animal: 'Guinea pig', animalMy: 'ပူး', glyph: '🐹', direction: 'North', number: 6, weekdayNo: 6, years: 21, gentle: true, letters: 'သ ဟ', folk: 'sociable and talkative', tags: ['voice', 'creative', 'harmony'] },
+  { id: 'sun', day: 'Sunday', dayMy: 'တနင်္ဂနွေ', planet: 'Sun', planetMy: 'နေ', animal: 'Garuda', animalMy: 'ဂဠုန်', glyph: '☉', direction: 'Northeast', number: 1, weekdayNo: 1, years: 6, gentle: false, letters: 'အ ဣ ဥ ဧ (vowels)', folk: 'thrifty and self-reliant', tags: ['prosperity', 'drive', 'leader'] },
+  { id: 'moon', day: 'Monday', dayMy: 'တနင်္လာ', planet: 'Moon', planetMy: 'လ', animal: 'Tiger', animalMy: 'ကျား', glyph: '☽', direction: 'East', number: 2, weekdayNo: 2, years: 15, gentle: true, letters: 'က ခ ဂ ဃ င', folk: 'sensitive, can be possessive', tags: ['heart', 'intuition', 'passion'] },
+  { id: 'mars', day: 'Tuesday', dayMy: 'အင်္ဂါ', planet: 'Mars', planetMy: 'အင်္ဂါ', animal: 'Lion', animalMy: 'ခြင်္သေ့', glyph: '♂', direction: 'Southeast', number: 3, weekdayNo: 3, years: 8, gentle: false, letters: 'စ ဆ ဇ ဈ ည', folk: 'honest and straightforward', tags: ['loyal', 'leader', 'resilient'] },
+  { id: 'mercury', day: 'Wednesday', dayMy: 'ဗုဒ္ဓဟူး', planet: 'Mercury', planetMy: 'ဗုဒ္ဓဟူး', animal: 'Tusked elephant', animalMy: 'ဆင်', glyph: '☿', direction: 'South', number: 4, weekdayNo: 4, years: 17, gentle: true, letters: 'လ ဝ', folk: 'quick-tempered but quick to forgive', tags: ['voice', 'mind', 'change'] },
+  { id: 'saturn', day: 'Saturday', dayMy: 'စနေ', planet: 'Saturn', planetMy: 'စနေ', animal: 'Naga', animalMy: 'နဂါး', glyph: '♄', direction: 'Southwest', number: 7, weekdayNo: 0, years: 10, gentle: false, letters: 'တ ထ ဒ ဓ န', folk: 'determined, fiery temper', tags: ['discipline', 'resilient', 'drive'] },
+  { id: 'jupiter', day: 'Thursday', dayMy: 'ကြာသပတေး', planet: 'Jupiter', planetMy: 'ကြာသပတေး', animal: 'Rat', animalMy: 'ကြွက်', glyph: '♃', direction: 'West', number: 5, weekdayNo: 5, years: 19, gentle: true, letters: 'ပ ဖ ဗ ဘ မ', folk: 'gentle and calm', tags: ['harmony', 'spirit', 'mind'] },
+  { id: 'rahu', day: 'Wednesday evening (Rahu)', dayMy: 'ရာဟု', planet: 'Rahu', planetMy: 'ရာဟု', animal: 'Tuskless elephant', animalMy: 'ဟိုင်း', glyph: '☊', direction: 'Northwest', number: 8, weekdayNo: 4, years: 12, gentle: false, letters: 'ယ ရ', folk: 'strong-willed and independent', tags: ['freedom', 'intuition', 'change'] },
+  { id: 'venus', day: 'Friday', dayMy: 'သောကြာ', planet: 'Venus', planetMy: 'သောကြာ', animal: 'Guinea pig', animalMy: 'ပူး', glyph: '♀', direction: 'North', number: 6, weekdayNo: 6, years: 21, gentle: true, letters: 'သ ဟ', folk: 'sociable and talkative', tags: ['voice', 'creative', 'harmony'] },
 ];
 
 const DAY = indexBy(DAYS);
@@ -82,8 +82,9 @@ const chartFor = (me) => Object.fromEntries(HOUSES.map((h, i) => {
 export default defineSystem({
   id: 'mahabote',
   name: 'Myanmar Mahabote',
+  short: 'Mahabote',
   nativeName: 'မဟာဘုတ်',
-  glyph: '🪷',
+  glyph: '❁',
   blurb: 'Burmese astrology from your weekday of birth and the Myanmar Era year.',
   yearBasis: 'Myanmar year (starts at Thingyan, mid-April)',
   method: [
@@ -112,8 +113,8 @@ export default defineSystem({
       me, day, house, nakhat, timeline,
       chart: chartFor(me),
       headline: `${house.name} · ${house.meaning}`,
-      subtitle: `${day.day} born · ${day.animal} ${day.animalMy}`,
-      glyph: day.glyph,
+      subtitle: `${day.dayMy} · ${day.animal}`,
+      glyph: `${day.glyph}\uFE0E`,
       summary: `${house.text} Born under the ${day.planet} (${day.planetMy}), sign of the ${day.animal}: ${day.folk}.`,
       facts: [
         { label: 'Myanmar year', value: `ME ${me}` },

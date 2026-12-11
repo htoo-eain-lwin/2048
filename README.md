@@ -48,7 +48,7 @@ assets/js/
     system.js      defineSystem() contract + registry, Score bands, trait vocabulary
     analysis.js    Cross-system reports (year pulse, consensus traits, compatibility)
   systems/         One file per tradition. Each calls defineSystem({ natal, year, match })
-  ui/              html`` templating, URL state, pure view functions
+  ui/              html`` templating, URL state, SVG icons/rings/wheel, pure view functions
   main.js          Controller
 assets/vendor/     astronomy-engine 2.1.19 (MIT)
 tests/             Fixture tests against reference libraries

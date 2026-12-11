@@ -193,8 +193,9 @@ const moonPosition = (date) => siderealLongitude('moon', date);
 export default defineSystem({
   id: 'vedic',
   name: 'Vedic Astrology',
+  short: 'Vedic',
   nativeName: 'Jyotish · ज्योतिष',
-  glyph: '🕉️',
+  glyph: 'ॐ',
   blurb: 'Sidereal Moon sign, Nakshatra, Vimshottari Dasha and Guna Milan.',
   yearBasis: 'Calendar year (Dasha + Saturn/Jupiter Gochar)',
   method: [
@@ -229,7 +230,7 @@ export default defineSystem({
       vashya: vashyaOf(moonLon),
       headline: `${sign.sanskrit} Moon`,
       subtitle: `${NAKSHATRAS[nak]} pada ${pada} · ${sign.burmese}`,
-      glyph: '☾',
+      glyph: sign.glyph,
       summary: `Moon in ${sign.sanskrit} (${sign.name}) in ${NAKSHATRAS[nak]} nakshatra, ruled by ${PLANETS[DASHA_ORDER[nak % 9]].name}. Currently running ${now.md.lord.name} Mahadasha.`,
       facts: [
         { label: 'Moon sign (Rashi)', value: `${sign.sanskrit} · ${formatPosition(moonLon)}` },

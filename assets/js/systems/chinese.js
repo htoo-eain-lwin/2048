@@ -15,18 +15,18 @@ import { tropicalLongitude } from '../core/astro.js';
 import { formatJdn, indexBy, mod, pairTable } from '../core/util.js';
 
 const ANIMALS = indexBy([
-  { id: 'rat', name: 'Rat', han: '鼠', my: 'ကြွက်', glyph: '🐀', tags: ['mind', 'change', 'prosperity'], traits: 'quick-witted, resourceful, charming' },
-  { id: 'ox', name: 'Ox', han: '牛', my: 'နွား', glyph: '🐂', tags: ['discipline', 'resilient', 'loyal'], traits: 'diligent, dependable, patient' },
-  { id: 'tiger', name: 'Tiger', han: '虎', my: 'ကျား', glyph: '🐅', tags: ['leader', 'passion', 'freedom'], traits: 'brave, confident, competitive' },
-  { id: 'rabbit', name: 'Rabbit', han: '兔', my: 'ယုန်', glyph: '🐇', tags: ['harmony', 'heart', 'creative'], traits: 'gentle, elegant, diplomatic' },
-  { id: 'dragon', name: 'Dragon', han: '龍', my: 'နဂါး', glyph: '🐉', tags: ['leader', 'drive', 'passion'], traits: 'ambitious, energetic, magnetic' },
-  { id: 'snake', name: 'Snake', han: '蛇', my: 'မြွေ', glyph: '🐍', tags: ['intuition', 'mind', 'prosperity'], traits: 'wise, intuitive, discreet' },
-  { id: 'horse', name: 'Horse', han: '馬', my: 'မြင်း', glyph: '🐎', tags: ['freedom', 'passion', 'drive'], traits: 'free-spirited, lively, independent' },
-  { id: 'goat', name: 'Goat', han: '羊', my: 'ဆိတ်', glyph: '🐐', tags: ['creative', 'heart', 'harmony'], traits: 'artistic, kind, gentle' },
-  { id: 'monkey', name: 'Monkey', han: '猴', my: 'မျောက်', glyph: '🐒', tags: ['mind', 'change', 'voice'], traits: 'clever, playful, inventive' },
-  { id: 'rooster', name: 'Rooster', han: '雞', my: 'ကြက်', glyph: '🐓', tags: ['discipline', 'practical', 'voice'], traits: 'observant, hardworking, frank' },
-  { id: 'dog', name: 'Dog', han: '狗', my: 'ခွေး', glyph: '🐕', tags: ['loyal', 'heart', 'resilient'], traits: 'loyal, honest, protective' },
-  { id: 'pig', name: 'Pig', han: '豬', my: 'ဝက်', glyph: '🐖', tags: ['generous', 'harmony', 'prosperity'], traits: 'generous, sincere, easygoing' },
+  { id: 'rat', name: 'Rat', han: '鼠', my: 'ကြွက်', tags: ['mind', 'change', 'prosperity'], traits: 'quick-witted, resourceful, charming' },
+  { id: 'ox', name: 'Ox', han: '牛', my: 'နွား', tags: ['discipline', 'resilient', 'loyal'], traits: 'diligent, dependable, patient' },
+  { id: 'tiger', name: 'Tiger', han: '虎', my: 'ကျား', tags: ['leader', 'passion', 'freedom'], traits: 'brave, confident, competitive' },
+  { id: 'rabbit', name: 'Rabbit', han: '兔', my: 'ယုန်', tags: ['harmony', 'heart', 'creative'], traits: 'gentle, elegant, diplomatic' },
+  { id: 'dragon', name: 'Dragon', han: '龍', my: 'နဂါး', tags: ['leader', 'drive', 'passion'], traits: 'ambitious, energetic, magnetic' },
+  { id: 'snake', name: 'Snake', han: '蛇', my: 'မြွေ', tags: ['intuition', 'mind', 'prosperity'], traits: 'wise, intuitive, discreet' },
+  { id: 'horse', name: 'Horse', han: '馬', my: 'မြင်း', tags: ['freedom', 'passion', 'drive'], traits: 'free-spirited, lively, independent' },
+  { id: 'goat', name: 'Goat', han: '羊', my: 'ဆိတ်', tags: ['creative', 'heart', 'harmony'], traits: 'artistic, kind, gentle' },
+  { id: 'monkey', name: 'Monkey', han: '猴', my: 'မျောက်', tags: ['mind', 'change', 'voice'], traits: 'clever, playful, inventive' },
+  { id: 'rooster', name: 'Rooster', han: '雞', my: 'ကြက်', tags: ['discipline', 'practical', 'voice'], traits: 'observant, hardworking, frank' },
+  { id: 'dog', name: 'Dog', han: '狗', my: 'ခွေး', tags: ['loyal', 'heart', 'resilient'], traits: 'loyal, honest, protective' },
+  { id: 'pig', name: 'Pig', han: '豬', my: 'ဝက်', tags: ['generous', 'harmony', 'prosperity'], traits: 'generous, sincere, easygoing' },
 ]);
 
 const ELEMENTS = {
@@ -98,8 +98,9 @@ const monthPillarFor = (yearP, sunLon) => {
 export default defineSystem({
   id: 'chinese',
   name: 'Chinese Zodiac',
+  short: 'Chinese',
   nativeName: '生肖 · 八字',
-  glyph: '🏮',
+  glyph: '☯',
   blurb: 'Your animal and element by Lunar New Year, plus the BaZi Four Pillars.',
   yearBasis: 'Lunar year (starts at Chinese New Year)',
   method: [
@@ -152,7 +153,7 @@ export default defineSystem({
       lunarYear, animal, yearOfAnimal, yearElement, pillars, dayMaster, counts,
       headline: `${yearElement.name} ${animal.name}`,
       subtitle: `${yearOfAnimal.stem.han}${yearOfAnimal.branch.han} · ${yearOfAnimal.stem.yang ? 'Yang' : 'Yin'} · ${animal.my}`,
-      glyph: animal.glyph,
+      glyph: animal.han,
       summary: `${animal.name} people are ${animal.traits}. Your Day Master is ${dayMaster.han} ${ELEMENTS[dayMaster.element].name} — the element that represents you in BaZi.`,
       facts: [
         { label: 'Zodiac animal', value: `${animal.name} ${animal.han} · ${animal.my}` },
@@ -175,7 +176,7 @@ export default defineSystem({
     const relationDelta = kinds.reduce((acc, k) => acc + RELATIONS[k].year, 0);
     return {
       score: 60 + relationDelta + effect.delta,
-      headline: `${ELEMENTS[yp.stem.element].name} ${yearAnimal.name} ${yearAnimal.glyph}`,
+      headline: `${ELEMENTS[yp.stem.element].name} ${yearAnimal.name} ${yearAnimal.han}`,
       caption: `${yp.stem.han}${yp.branch.han}`,
       highlights: [
         `${year} is the year of the ${ELEMENTS[yp.stem.element].name} ${yearAnimal.name} (${yp.stem.han}${yp.branch.han}).`,
@@ -199,7 +200,7 @@ export default defineSystem({
     const describe = (rel) => ({ same: 'same element', produces: 'nourishing (A feeds B)', producedBy: 'nourishing (B feeds A)', controls: 'A restrains B', controlledBy: 'B restrains A' }[rel]);
     return {
       score: 60 + animalDelta + dmDelta + yrDelta,
-      headline: `${a.animal.name} ${a.animal.glyph} × ${b.animal.name} ${b.animal.glyph}`,
+      headline: `${a.animal.name} ${a.animal.han} × ${b.animal.name} ${b.animal.han}`,
       factors: [
         { label: 'Animal relation', value: describeRelations(kinds, 'name'), delta: animalDelta },
         { label: 'Day Masters', value: `${a.dayMaster.han} ${ELEMENTS[a.dayMaster.element].name} · ${b.dayMaster.han} ${ELEMENTS[b.dayMaster.element].name} — ${describe(dmRel)}`, delta: dmDelta },
