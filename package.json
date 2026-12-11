@@ -1,0 +1,10 @@
+{
+  "name": "astro-compare",
+  "private": true,
+  "description": "Static astrology comparison app: Myanmar Mahabote, Chinese zodiac & BaZi, Western, Vedic and numerology.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

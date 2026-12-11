@@ -1,38 +1,65 @@
-# 2048
-A small clone of [1024](https://play.google.com/store/apps/details?id=com.veewo.a1024), based on [Saming's 2048](http://saming.fr/p/2048/) (also a clone).
+# Astro Compare · ဗေဒင် နှိုင်းယှဉ်
 
-Made just for fun. [Play it here!](http://gabrielecirulli.github.io/2048/)
+One birthday, five traditions, side by side:
 
-The official app can also be found on the [Play Store](https://play.google.com/store/apps/details?id=com.gabrielecirulli.app2048) and [App Store!](https://itunes.apple.com/us/app/2048-by-gabriele-cirulli/id868076805)
+| System | What it calculates |
+|---|---|
+| **Myanmar Mahabote (မဟာဘုတ်)** | Myanmar Era year, weekday sign (incl. Rahu), Mahabote house, Nakhat, name letters, Graha periods |
+| **Chinese Zodiac + BaZi** | Animal & element by Lunar New Year, Four Pillars by solar terms, Day Master, element balance, Tai Sui relations |
+| **Western** | Sun, Moon, Rising and planets from real astronomical positions; Jupiter/Saturn transits |
+| **Vedic (Jyotish)** | Sidereal Moon sign, Nakshatra & pada, Lagna, Vimshottari Dasha, Sade Sati, Guna Milan (36 points) |
+| **Numerology** | Life Path, Expression, Soul Urge, Personal Year |
 
-### Contributions
+Each person gets:
 
-[Anna Harren](https://github.com/iirelu/) and [sigod](https://github.com/sigod) are maintainers for this repository.
+- **Overview**: every system's reading, plus the traits several traditions agree on.
+- **Year Pulse**: the coming new year and the years before it (3, 5 or 7 years), scored by every system on one heat map, with consensus and agreement.
+- **Compatibility**: enter a second person to compare the two of you in all five systems.
+- **Deep Dive**: Mahabote charts, BaZi pillars, Dasha timelines and more.
 
-Other notable contributors:
+There are no accounts and no database. Everything runs in the browser, and the whole state lives in the URL, so results can be shared as a link.
 
- - [TimPetricola](https://github.com/TimPetricola) added best score storage
- - [chrisprice](https://github.com/chrisprice) added custom code for swipe handling on mobile
- - [elektryk](https://github.com/elektryk) made swipes work on Windows Phone
- - [mgarciaisaia](https://github.com/mgarciaisaia) added support for Android 2.3
+## Run locally
 
-Many thanks to [rayhaanj](https://github.com/rayhaanj), [Mechazawa](https://github.com/Mechazawa), [grant](https://github.com/grant), [remram44](https://github.com/remram44) and [ghoullier](https://github.com/ghoullier) for the many other good contributions.
+```sh
+npm start        # python3 -m http.server 8000 → http://localhost:8000
+npm test         # node --test (Node 20+)
+```
 
-### Screenshot
+## Host on GitHub Pages
 
-<p align="center">
-  <img src="http://pictures.gabrielecirulli.com/2048-20140309-234100.png" alt="Screenshot"/>
-</p>
+The site is static files with no build step.
 
-That screenshot is fake, by the way. I never reached 2048 :smile:
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, set the source to **Deploy from a branch**.
+3. Pick the branch that holds this code and the `/ (root)` folder, then click **Save**.
 
-## Contributing
-Changes and improvements are more than welcome! Feel free to fork and open a pull request. Please make your changes in a specific branch and request to pull into `master`! If you can, please make sure the game fully works before sending the PR, as that will help speed up the process.
+The site appears at `https://<user>.github.io/<repo>/`.
 
-You can find the same information in the [contributing guide.](https://github.com/gabrielecirulli/2048/blob/master/CONTRIBUTING.md)
+## Architecture
 
-## License
-2048 is licensed under the [MIT license.](https://github.com/gabrielecirulli/2048/blob/master/LICENSE.txt)
+```
+assets/js/
+  core/
+    birth.js       BirthData adapter: raw form input → UTC instant, JDN, weekday (all time-zone logic)
+    astro.js       Adapter over astronomy-engine (the only file that touches the ephemeris)
+    calendars.js   Myanmar Thingyan, Lunar New Year table, sexagenary cycle
+    zodiac.js      12 signs shared by Western & Vedic
+    system.js      defineSystem() contract + registry, Score bands, trait vocabulary
+    analysis.js    Cross-system reports (year pulse, consensus traits, compatibility)
+  systems/         One file per tradition. Each calls defineSystem({ natal, year, match })
+  ui/              html`` templating, URL state, pure view functions
+  main.js          Controller
+assets/vendor/     astronomy-engine 2.1.19 (MIT)
+tests/             Fixture tests against reference libraries
+```
 
-## Donations
-I made this in my spare time, and it's hosted on GitHub (which means I don't have any hosting costs), but if you enjoyed the game and feel like buying me coffee, you can donate at my BTC address: `1Ec6onfsQmoP9kkL3zkpB6c5sA4PVcXU2i`. Thank you very much!
+**Adding a sixth system**: create `assets/js/systems/<name>.js` that calls `defineSystem({ id, name, natal, year, match, ... })` and import it in `systems/index.js`. The overview, heat map, compatibility and methods views pick it up with no UI changes.
+
+## Accuracy notes
+
+- The Mahabote house formula `(ME − weekday) mod 7` matches the `mycal` reference library on every date tested. Myanmar New Year follows Dr. Yan Naing Aye's algorithm and rounds to the civil day, which gives Apr 17, 2024.
+- BaZi pillars matched `lunar-javascript` on 3,000 random births. Lunar New Year dates cover 1900–2100.
+- The ascendant matches a brute-force horizon solve to within 0.03°.
+- Without a birth time, the app flags anything that depends on the time (Moon sign changes, Nakshatra, Rising/Lagna, hour pillar, Wednesday vs Rahu) instead of guessing.
+- The 0–100 scores are this app's own translation of each tradition's favourable and challenging indications, made so the systems can be compared. Astrology is a cultural practice, so treat the results as entertainment and reflection.
